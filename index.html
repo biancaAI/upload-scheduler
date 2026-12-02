@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>youtube-scheduler</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 16px; line-height: 1.7; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; }
+  h2 { font-size: 1.2rem; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; }
+  .muted { color: #666; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  td, th { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>youtube-scheduler</h1>
+<p class="muted">A private, single-user scheduling tool for my own YouTube channel.</p>
+
+<h2>What it is</h2>
+<p>youtube-scheduler is a small command-line script that I, an individual video creator, run on my own computer. It uploads videos that I made to <strong>my own YouTube channel</strong> and sets a scheduled publish time, so that I do not have to schedule each video by hand in YouTube Studio.</p>
+<p>It is not a public service. There are no other users, no sign-up, and nothing is sold. The only account that ever signs in is the channel owner's.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li>I list my videos in a local CSV file: file path, title, description, tags, publish time, and optionally a thumbnail and a playlist.</li>
+  <li>The script signs in with Google OAuth 2.0 (I approve access in my browser).</li>
+  <li>For each row it uploads the video with <code>videos.insert</code> as <em>private</em> with <code>status.publishAt</code>, so YouTube publishes it at the scheduled time.</li>
+  <li>Optionally it sets the thumbnail (<code>thumbnails.set</code>) and adds the video to one of my playlists (<code>playlistItems.insert</code>).</li>
+  <li>It writes the returned video ID and URL to a local log file so the same video is never uploaded twice.</li>
+</ol>
+
+<h2>YouTube API Services used</h2>
+<table>
+  <tr><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td><code>videos.insert</code></td><td>Upload my video as private with a scheduled publish time</td></tr>
+  <tr><td><code>thumbnails.set</code></td><td>Set my custom thumbnail (optional)</td></tr>
+  <tr><td><code>playlistItems.insert</code></td><td>Add the video to my own playlist (optional)</td></tr>
+</table>
+<p>OAuth scope: <code>https://www.googleapis.com/auth/youtube</code></p>
+
+<h2>Terms and privacy</h2>
+<p>This tool uses YouTube API Services. By using it you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="privacy.html">privacy policy</a> for how data is handled, and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>Contact</h2>
+<p>Please open an issue on GitHub: <a href="https://github.com/biancaAI/youtube-scheduler/issues">https://github.com/biancaAI/youtube-scheduler/issues</a></p>
+</body>
+</html>

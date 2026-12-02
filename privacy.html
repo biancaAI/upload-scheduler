@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 16px; line-height: 1.7; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.15rem; margin-top: 1.8em; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — youtube-scheduler</h1>
+<p class="muted">Last updated: December 2, 2026</p>
+
+<p>youtube-scheduler ("the tool") is a private command-line tool that its developer uses to upload and schedule videos on the developer's own YouTube channel. This policy explains what information the tool accesses and how it is handled.</p>
+
+<h2>1. Use of YouTube API Services</h2>
+<p>The tool uses YouTube API Services. By using the tool, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Information accessed through YouTube API Services is also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>2. Information the tool accesses</h2>
+<ul>
+  <li><strong>Google OAuth credentials:</strong> when the channel owner signs in, Google returns an access token and a refresh token. The refresh token is stored only in a local file on the owner's computer so the owner does not have to sign in every time.</li>
+  <li><strong>Information returned by YouTube:</strong> after an upload, the tool receives the new video's ID and status. The tool writes the video ID, title, scheduled time and URL to a local log file.</li>
+  <li><strong>Information the owner provides:</strong> video files, titles, descriptions, tags, thumbnails and publish times from a local CSV file. These are sent to YouTube only to upload the owner's own videos.</li>
+</ul>
+<p>The tool does not read, collect or store any other user's data, viewing history, comments, subscribers or analytics.</p>
+
+<h2>3. How information is used</h2>
+<p>Information is used only to upload videos to the owner's channel, set their scheduled publish time, thumbnail and playlist, and keep a local record to avoid duplicate uploads.</p>
+
+<h2>4. Sharing</h2>
+<p>The tool does not share, sell or transfer any information to third parties. Data is sent only to Google/YouTube through the official YouTube Data API.</p>
+
+<h2>5. Storage and security</h2>
+<p>All files (OAuth client file, refresh token, CSV schedule and log) are stored only on the owner's local computer. No server or cloud database is used. No cookies or similar technologies are used.</p>
+
+<h2>6. Deletion and revoking access</h2>
+<p>Access can be revoked at any time from the Google security settings page: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. Deleting the local token file and log file removes all stored data. Stored data is deleted within 7 days of revocation or upon request.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, the updated version will be posted on this page with a new date.</p>
+
+<h2>8. Contact</h2>
+<p>Please open an issue on GitHub: <a href="https://github.com/biancaAI/youtube-scheduler/issues">https://github.com/biancaAI/youtube-scheduler/issues</a></p>
+</body>
+</html>
